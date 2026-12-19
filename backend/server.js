@@ -3,6 +3,7 @@ import pool from "./database.js";
 import authRoutes from "./auth/routes.js";
 import scenarioRoutes from "./scenarios.js";
 import runRoutes from "./runs.js";
+import coreRoutes from "./core-routes.js";
 
 const app = express();
 app.use((req, res, next) => {
@@ -21,6 +22,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/scenarios", scenarioRoutes);
 app.use("/api/runs", runRoutes);
+app.use("/api/core", coreRoutes);
 
 // Health check API
 app.get("/api/health", (req, res) => {
