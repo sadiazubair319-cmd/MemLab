@@ -32,3 +32,16 @@ jobs:
           echo "$output"
           echo "$output" | grep -q '"page_faults":4'
           echo "$output" | grep -q '"page_hits":1'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install
+
+      - name: Run backend tests
+        working-directory: backend
+        run: npm test
