@@ -1,12 +1,14 @@
 import express from "express";
 import pool from "./database.js";
 import authRoutes from "./auth/routes.js";
+import scenarioRoutes from "./scenarios.js";
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/scenarios", scenarioRoutes);
 
 // Health check API
 app.get("/api/health", (req, res) => {
