@@ -5,6 +5,16 @@ import scenarioRoutes from "./scenarios.js";
 import runRoutes from "./runs.js";
 
 const app = express();
+app.use((req, res, next) => {
+  res.setTimeout(10000, () => {
+    res.status(504).json({
+      status: "error",
+      message: "Request timeout"
+    });
+  });
+
+  next();
+});
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
