@@ -1,9 +1,9 @@
 import express from "express";
+import pool from "./database.js";
 
 const app = express();
 const PORT = 3000;
 
-// Middleware to read JSON data
 app.use(express.json());
 
 // Health check API
@@ -14,7 +14,24 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Start server
+// Test database connection
+app.get("/api/db-test", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT NOW()");
+
+    res.status(200).json({
+      status: "success",
+      message: "Database connected successfully!",
+      time: result.rows[0].now
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: "Database connection failed"
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`MemLab server running on port ${PORT}`);
 });
