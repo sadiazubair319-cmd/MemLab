@@ -25,3 +25,10 @@ jobs:
 
       - name: Verify C++ core executable
         run: test -x ./memlab-core
+
+      - name: Test FIFO page replacement
+        run: |
+          output=$(printf 'FIFO 3 5\n1 2 3 1 4\n' | ./memlab-core)
+          echo "$output"
+          echo "$output" | grep -q '"page_faults":4'
+          echo "$output" | grep -q '"page_hits":1'
