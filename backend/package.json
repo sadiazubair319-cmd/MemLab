@@ -1,0 +1,13 @@
+{
+  "name": "memlab-backend",
+  "version": "1.0.0",
+  "description": "Backend API for MemLab",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
